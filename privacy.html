@@ -24,7 +24,7 @@
 <body>
 <main>
   <h1>FlipComp Privacy Policy</h1>
-  <p class="muted">Effective December 4, 2026</p>
+  <p class="muted">Effective December 27, 2026</p>
 
   <div class="summary">
     <p style="margin:0">FlipComp reads the Facebook Marketplace listing you are looking at and sends the listing text, and sometimes its main photo, to the FlipComp server. The server uses an AI model from Anthropic or OpenAI to turn the listing into an eBay search. FlipComp then loads eBay's sold listings for that search from your own browser and shows the results next to the listing. FlipComp does not read your Facebook or eBay account details, does not show ads, and does not sell or share your data.</p>
@@ -67,6 +67,7 @@
 
   <h2>What FlipComp does on eBay</h2>
   <p>To find sold prices, FlipComp loads eBay's sold-listings search for the item directly from your browser. Since July 2026, eBay only shows sold listings to signed-in members, so these requests use your own eBay sign-in, the same as if you opened the search yourself. If eBay refuses a background request, FlipComp opens the same search in a background tab and closes the tab once it has read the results.</p>
+  <p>From version 1.2.7, a new install first runs one fixed test search on eBay (the word "lego") before its first lookup, to check that you are signed in to eBay and that eBay answers. It is loaded the same way as any other search, it contains nothing about you or the listing, and it doesn't use a free lookup. If eBay doesn't answer, for example because you are signed out, FlipComp runs the same test search again the next time you check a listing.</p>
   <p>From those pages FlipComp reads the sold listings' titles, prices, shipping costs, sale dates and item numbers. It does not read your eBay account details, messages, purchases or watchlist, and nothing from eBay is sent to the FlipComp server. FlipComp limits how often it loads eBay pages, and it never tries to get past eBay's security checks.</p>
 
   <h2>What FlipComp stores on your computer</h2>
@@ -79,6 +80,7 @@
     <li>A record of when eBay pages were loaded, used only to limit how often FlipComp asks eBay.</li>
     <li>Your plan and the number of lookups left today, as the FlipComp server last reported them.</li>
     <li>The Pro prices the FlipComp server last said to show, and whether this copy was installed new on version 1.2.0 or later.</li>
+    <li>From version 1.2.7, whether a new install still has to run its first test search on eBay.</li>
     <li>If you have opened the payment page, your ExtensionPay key and the account details ExtensionPay returns for it (such as your email address and subscription status). ExtensionPay's code saves these in the browser's sync storage, so if you use your browser's sync they are copied to your other computers signed in to the same browser profile.</li>
   </ul>
 

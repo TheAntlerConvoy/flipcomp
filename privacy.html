@@ -24,7 +24,7 @@
 <body>
 <main>
   <h1>FlipComp Privacy Policy</h1>
-  <p class="muted">Effective December 27, 2026</p>
+  <p class="muted">Effective December 28, 2026</p>
 
   <div class="summary">
     <p style="margin:0">FlipComp reads the Facebook Marketplace listing you are looking at and sends the listing text, and sometimes its main photo, to the FlipComp server. The server uses an AI model from Anthropic or OpenAI to turn the listing into an eBay search. FlipComp then loads eBay's sold listings for that search from your own browser and shows the results next to the listing. FlipComp does not read your Facebook or eBay account details, does not show ads, and does not sell or share your data.</p>
@@ -34,6 +34,10 @@
   <p>FlipComp only reads Facebook Marketplace listing pages (addresses that contain <code>/marketplace/item/</code>). On those pages it reads the listing's title, price, category, condition, description and the address of its main photo. It also reads whether the listing is a vehicle or a rental, so that it can skip those.</p>
   <p>FlipComp does not read the seller's name or profile, your messages, your Facebook account or any other Facebook page. The extension is loaded on facebook.com because Facebook changes pages without reloading them, but outside listing pages it only checks the page address.</p>
 
+  <h2>Your agreement</h2>
+  <p>From version 1.2.7, FlipComp asks once before it sends anything to its server: on the Settings page that opens after you install it, or on the card at your first check. Until you click "Agree and continue", it sends its server nothing and checks no listings. You can take it back at any time with "Withdraw" on the Settings page, under "Your data": FlipComp then stops sending and stops checking listings until you agree again. To have data deleted that was already sent, see "Contact and your data" below.</p>
+  <p>Versions before 1.2.7 have no such step, and ask the server for the plan and prices as soon as they are installed.</p>
+
   <h2>What is sent to the FlipComp server</h2>
   <p>When you check a listing, FlipComp sends the following to its server, which runs on Cloudflare:</p>
   <ul>
@@ -42,8 +46,9 @@
     <li>A random ID that FlipComp creates when it is installed. It is used to count free lookups and is not linked to your name or accounts.</li>
     <li>If you have opened the FlipComp payment page, your ExtensionPay key, so the server can confirm with ExtensionPay whether you have Pro.</li>
     <li>If you type your own eBay search, that search.</li>
-    <li>Whether this copy of FlipComp was installed new on version 1.2.0 or later, and when, and, if you open the Pro plans or click one, that you did and which plan (yearly or monthly). This is for the Pro price test described below; the install time is used to check whether the install came after the test started, and is not stored.</li>
+    <li>Whether this copy of FlipComp was installed new on version 1.2.0 or later, and when, and, if you open the Pro plans or click one, that you did and which plan (yearly or monthly). This was for the Pro price test described below. Only versions 1.2.0 to 1.2.6 send it; version 1.2.7 does not.</li>
   </ul>
+  <p>FlipComp also asks its server for your plan, the lookups you have left and the Pro prices, without a listing: when you open the toolbar popup, the Settings page or the Pro plans or pick a plan, after an update, a payment or the start of a trial, and right after you agree. Only the random ID and, if you have one, your ExtensionPay key go with that. If FlipComp can't read eBay's sold page because eBay changed it, it tells the server so with the random ID only, nothing about the listing or the search.</p>
   <p>Like any website, the server also receives your IP address. FlipComp turns it into a code made with a secret key (a keyed hash), which can't be turned back into the address without that key. The code is used only to limit how many free lookups can come from one internet connection (so reinstalling FlipComp doesn't give more), and it is deleted within 3 days. Cloudflare, which runs the server, also counts requests per IP address for a minute at a time to stop floods of requests.</p>
 
   <h2>How the AI is used</h2>
@@ -59,15 +64,16 @@
     <li>For free users, a count of free lookups for the install: one row per listing checked, holding the one-way code of the install ID and a one-way code made from the install ID and the listing number together (not the listing number itself), with the date. It is how the 3 free lookups a day are counted and how reopening a listing that day stays free. These rows are deleted after 3 days.</li>
     <li>A cost record for each AI request: the one-way code of the install ID, the date, whether it was a free or Pro lookup, the AI model, whether a photo was sent, the number of AI tokens used, the cost and whether it worked. It does not include the listing number. These are kept for 180 days so the developer can see what the service costs and trace misuse.</li>
     <li>Whether a one-way code of an ExtensionPay key belongs to a Pro subscriber, for up to 60 days.</li>
-    <li>For installs in the Pro price test: which of the two Pro prices the install is shown, and the dates it ran out of free lookups, opened the Pro plans and clicked a plan (with whether it was yearly or monthly). From ExtensionPay: whether it paid, which plan it bought and its price, and whether it later cancelled or stopped paying. These are kept under the one-way code of the install ID, never with an email address or card details, and are deleted a year after the install joined the test.</li>
+    <li>If an install reported that it couldn't read eBay's sold page: that it did, under the one-way code of the install ID, and a daily count. These are deleted after 8 to 9 days.</li>
+    <li>For installs that joined the Pro price test: which of the two Pro prices the install is shown, and the dates it ran out of free lookups, opened the Pro plans and clicked a plan (with whether it was yearly or monthly). From ExtensionPay: whether it paid, which plan it bought and its price, and whether it later cancelled or stopped paying. These are kept under the one-way code of the install ID, never with an email address or card details, and are deleted a year after the install joined the test.</li>
     <li>Daily totals (lookups and AI spending), which contain no IDs.</li>
   </ul>
   <p>Cloudflare also keeps the server's own logs for a few days, for fixing errors. They record events such as "AI answered" or "used the title instead", with token counts and cost, but not listing numbers, listing text or photos.</p>
   <p>The server does not store listing descriptions or photos.</p>
 
   <h2>What FlipComp does on eBay</h2>
-  <p>To find sold prices, FlipComp loads eBay's sold-listings search for the item directly from your browser. Since July 2026, eBay only shows sold listings to signed-in members, so these requests use your own eBay sign-in, the same as if you opened the search yourself. If eBay refuses a background request, FlipComp opens the same search in a background tab and closes the tab once it has read the results.</p>
-  <p>From version 1.2.7, a new install first runs one fixed test search on eBay (the word "lego") before its first lookup, to check that you are signed in to eBay and that eBay answers. It is loaded the same way as any other search, it contains nothing about you or the listing, and it doesn't use a free lookup. If eBay doesn't answer, for example because you are signed out, FlipComp runs the same test search again the next time you check a listing.</p>
+  <p>To find sold prices, FlipComp loads eBay's sold-listings search for the item directly from your browser. Since July 2026, eBay only shows sold listings to signed-in members, so these requests use your own eBay sign-in, the same as if you opened the search yourself. If that request fails or eBay asks for a sign-in, FlipComp opens the same search in a background tab and closes the tab once it has read the results. From version 1.2.7, if eBay refuses, FlipComp stops asking eBay for 10 minutes.</p>
+  <p>From version 1.2.7, a new install first runs one fixed test search on eBay (the word "lego") before its first lookup, to check that you are signed in to eBay and that eBay answers. It is loaded the same way as any other search, it contains nothing about you or the listing, and it doesn't use a free lookup. If eBay doesn't answer, for example because you are signed out, FlipComp runs the same test search again the next time you check a listing. FlipComp also runs it before the first new listing you check after eBay has refused a request, until eBay answers again.</p>
   <p>From those pages FlipComp reads the sold listings' titles, prices, shipping costs, sale dates and item numbers. It does not read your eBay account details, messages, purchases or watchlist, and nothing from eBay is sent to the FlipComp server. FlipComp limits how often it loads eBay pages, and it never tries to get past eBay's security checks.</p>
 
   <h2>What FlipComp stores on your computer</h2>
@@ -75,12 +81,13 @@
   <ul>
     <li>Your settings, such as eBay fee rates, shipping costs and deal score thresholds.</li>
     <li>The random install ID described above.</li>
+    <li>From version 1.2.7, whether you agreed to FlipComp sending listings to its server, and when you answered.</li>
     <li>Recent results, so that reopening a listing is free: listing results for 24 hours and eBay search results for 6 hours.</li>
     <li>For Pro users, a history of your last 500 lookups and your saved eBay searches. You can clear the history or download it as a file on the Settings page.</li>
     <li>A record of when eBay pages were loaded, used only to limit how often FlipComp asks eBay.</li>
     <li>Your plan and the number of lookups left today, as the FlipComp server last reported them.</li>
-    <li>The Pro prices the FlipComp server last said to show, and whether this copy was installed new on version 1.2.0 or later.</li>
-    <li>From version 1.2.7, whether a new install still has to run its first test search on eBay.</li>
+    <li>The Pro prices the FlipComp server last said to show. Versions 1.2.0 to 1.2.6 also store whether this copy was installed new on version 1.2.0 or later; version 1.2.7 deletes that.</li>
+    <li>From version 1.2.7, whether a new install still has to run its first test search on eBay, and until when FlipComp has paused asking eBay after a refusal.</li>
     <li>If you have opened the payment page, your ExtensionPay key and the account details ExtensionPay returns for it (such as your email address and subscription status). ExtensionPay's code saves these in the browser's sync storage, so if you use your browser's sync they are copied to your other computers signed in to the same browser profile.</li>
   </ul>
 
@@ -89,10 +96,10 @@
   <p>The developer can see the email address and subscription status of paying users in the ExtensionPay dashboard, and uses them only to provide Pro and to answer support requests. ExtensionPay's and Stripe's own privacy policies describe how they handle your information.</p>
 
   <h2>Pro price test</h2>
-  <p>From version 1.2.0, FlipComp is comparing two Pro prices with new installs, for about eight weeks. Which price an install sees is chosen from its random install ID. FlipComp shows that price before you pay, and checkout charges that price. Installs from before version 1.2.0 keep the price they had. The server records listed above for the test are used only to compare the two prices and choose one.</p>
+  <p>From version 1.2.0, FlipComp compared two Pro prices with new installs. The test ended on November 18, 2026, and no install has joined it since. Which price an install saw was chosen from its random install ID, and checkout charged the price shown. The server records listed above for the test were used only to compare the two prices and choose one.</p>
 
   <h2>Problem reports</h2>
-  <p>If you click "Report a problem", your email program opens a new message that includes the address of the listing, the title and price FlipComp read, the kind of problem and your browser version. Nothing is sent unless you choose to send that email.</p>
+  <p>If you click "Report a problem", your email program opens a new message that includes the address of the listing, the title and price FlipComp read, the kind of problem and your browser version. From version 1.2.7, the same text is also copied to your clipboard. Nothing is sent unless you choose to send that email.</p>
 
   <h2>What FlipComp does not do</h2>
   <ul>
